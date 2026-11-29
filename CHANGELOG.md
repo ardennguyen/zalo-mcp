@@ -10,6 +10,10 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.2.3] — 2026-11-30
+
+Installs engine 3.6.3 (pinned exactly in `package.json`): routing answers only the tagged message and holds no conversation, deletions match Zalo's (delete for me and whole-conversation deletes), and labels can be created, renamed and deleted (see the engine's CHANGELOG).
+
 ## [2.2.2] — 2026-11-29
 
 Installs engine 3.6.2 (pinned exactly in `package.json`): the companion is a service and never taken for away, and a message for an offline client waits for it (see the engine's CHANGELOG).
@@ -78,7 +82,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v2.2.2...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v2.2.3...v2.0-dev
+[2.2.3]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.3
 [2.2.2]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.2
 [2.2.1]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.1
 [2.2.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.0
