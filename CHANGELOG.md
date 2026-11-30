@@ -10,6 +10,10 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.2.4] — 2026-11-30
+
+Installs engine 3.7.0 (pinned exactly in `package.json`): Zalo Bot as a fourth official surface (`bot …`), bots running in an account's daemon beside its login, and the routing events the fleet controller publishes (see the engine's CHANGELOG).
+
 ## [2.2.3] — 2026-11-30
 
 Installs engine 3.6.3 (pinned exactly in `package.json`): routing answers only the tagged message and holds no conversation, deletions match Zalo's (delete for me and whole-conversation deletes), and labels can be created, renamed and deleted (see the engine's CHANGELOG).
