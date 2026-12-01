@@ -10,6 +10,10 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.2.6] — 2026-12-01
+
+Installs engine 3.7.2 (pinned exactly in `package.json`): a daemon no longer freezes while its storage usage is read or a sync checks attachments, a conversation deleted on another device can be cleared from the cache by `sync-cloud --full` (previewed with `--dry-run`), and a whole-group delete clears only that group.
+
 ## [2.2.5] — 2026-12-01
 
 Installs engine 3.7.1 (pinned exactly in `package.json`): a full sync of a large account no longer stops a pool daemon on its own lease, and a stall line in the log says how full the heap was.
