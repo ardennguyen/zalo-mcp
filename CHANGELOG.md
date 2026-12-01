@@ -10,6 +10,10 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.2.5] — 2026-12-01
+
+Installs engine 3.7.1 (pinned exactly in `package.json`): a full sync of a large account no longer stops a pool daemon on its own lease, and a stall line in the log says how full the heap was.
+
 ## [2.2.4] — 2026-11-30
 
 Installs engine 3.7.0 (pinned exactly in `package.json`): Zalo Bot as a fourth official surface (`bot …`), bots running in an account's daemon beside its login, and the routing events the fleet controller publishes (see the engine's CHANGELOG).
