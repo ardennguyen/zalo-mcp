@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.2.8] — 2026-12-03
+
+Installs engine 3.8.0 (pinned exactly in `package.json`): chats stay unread unless someone asks to mark them read (`readMarks`), a daemon's log holds no private content (with a timed support view, `logging.supportContent`), the routed agents get the owner's guidelines, the Chat history brief and the assistant's shared features (`zalo_inbox` `guidelines`, `brief`, `assistant`, `owner_access`), a sync no longer holds the daemon, and the boards stage skips conversations the account no longer has (see the engine's CHANGELOG).
+
+#### Changed
+
+- The README's engine note names the engine this release installs (3.8.0) and its 39 MCP tools.
+
 ## [2.2.7] — 2026-12-01
 
 Installs engine 3.7.3 (pinned exactly in `package.json`): a webhook Zalo Bot's messages reach the daemon again, and the routing views answer again.
