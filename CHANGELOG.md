@@ -10,6 +10,18 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.3.0] — 2026-12-06
+
+Installs engine 3.9.0 (pinned exactly in `package.json`): the call model (a call is the permission; calls close by `zalo_inbox` `done` or the owner's `@end`), one audience model for the Behaviour groups and the guidelines, `zalo_send_message` sends a voice message from an `.aac` or `.m4a` file, the "approver password" is now the "confirmation password", a Zalo Bot taken over by another app is noticed and never fought over, connected apps and API keys show when they were last used and unused ones are cleaned up, and the browser pages take a deployment's brand (see the engine's CHANGELOG).
+
+#### Changed
+
+- The README's engine note names the engine this release installs (3.9.0) and its 39 MCP tools.
+
+#### Fixed
+
+- A `.gitattributes` keeps every text file LF on checkout, whatever `core.autocrlf` says: a clone on Windows no longer turns `zalo-mcp.sh` into a CRLF copy that bash cannot run.
+
 ## [2.2.9] — 2026-12-05
 
 Installs engine 3.8.1 (pinned exactly in `package.json`): per-agent routing privacy covers every tool that acts in a conversation, a `conversation_gone` event (deleted, disbanded, left, removed; ids only) reaches the event stream and the webhook, `zalo_lookup_user` `self` returns `myDocumentsId`, `zalo_get_history` reads My Documents with `me`, and long cleanups write the database log back in small steps (see the engine's CHANGELOG).
