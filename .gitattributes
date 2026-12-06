@@ -1,0 +1,18 @@
+# Every text file is stored and checked out with LF line endings, on every OS and whatever
+# core.autocrlf says: a CRLF copy of zalo-mcp.sh fails under bash ("$'\r': command not found").
+* text=auto eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+.env.example text eol=lf
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.webp binary
+*.zip binary
+*.tgz binary
