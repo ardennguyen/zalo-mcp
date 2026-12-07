@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.3.1] — 2026-12-07
+
+Installs engine 3.9.1 (pinned exactly in `package.json`): a request from the account's Companion with the header `X-Zalo-Call: none` answers none of its calls and acts for the owner, `zalo_inbox` `done` with `callId` closes only that call, and `done` takes `msgId` so a call a newer message came on stays open (`kept`) (see the engine's CHANGELOG).
+
+#### Changed
+
+- The README's engine note names the engine this release installs (3.9.1) and its 39 MCP tools.
+
 ## [2.3.0] — 2026-12-06
 
 Installs engine 3.9.0 (pinned exactly in `package.json`): the call model (a call is the permission; calls close by `zalo_inbox` `done` or the owner's `@end`), one audience model for the Behaviour groups and the guidelines, `zalo_send_message` sends a voice message from an `.aac` or `.m4a` file, the "approver password" is now the "confirmation password", a Zalo Bot taken over by another app is noticed and never fought over, connected apps and API keys show when they were last used and unused ones are cleaned up, and the browser pages take a deployment's brand (see the engine's CHANGELOG).
