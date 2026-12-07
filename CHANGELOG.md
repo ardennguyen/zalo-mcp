@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.3.2] — 2026-12-07
+
+Installs engine 3.9.2 (pinned exactly in `package.json`): `@[userId]` tags in a caption (a photo, a file, a link, a video) now tag the person on the phones too; `msg send-voice` sends a local `.aac`/`.m4a` file; two accounts of one owner never wake each other's AI, and an AI message is never taken for a person on any account (`routing.aiMarks`, `routing.peers`, `routing.callNames`, `zalo_inbox` `origin`) (see the engine's CHANGELOG).
+
+#### Changed
+
+- The README's engine note names the engine this release installs (3.9.2).
+
 ## [2.3.1] — 2026-12-07
 
 Installs engine 3.9.1 (pinned exactly in `package.json`): a request from the account's Companion with the header `X-Zalo-Call: none` answers none of its calls and acts for the owner (unless it names a `callId`, which makes it that call's request again), `zalo_inbox` `done` with `callId` closes only that call, and `done` takes `msgId` so a call a newer message came on stays open (`kept`) (see the engine's CHANGELOG).
