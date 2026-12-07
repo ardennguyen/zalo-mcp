@@ -46,7 +46,7 @@
     "node": ">=22.19.0"
   },
   "dependencies": {
-    "@ardennguyen/zalo-agent-cli": "3.9.1",
+    "@ardennguyen/zalo-agent-cli": "3.9.2",
     "dotenv": "^17.4.2"
   },
   "publishConfig": {
