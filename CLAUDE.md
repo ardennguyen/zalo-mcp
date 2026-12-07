@@ -28,8 +28,10 @@ silent.
    `.\zalo-mcp.ps1 update` / `bash zalo-mcp.sh update`. Deploys pull `ardennguyen/zalo-mcp`, not
    the original PhucMPham repo, and install the engine from npm — a deploy runs a *published*
    version, never a branch.
-3. **Before every commit:** `npm test` (`tests/launcher.test.cjs`) green, run on the owner's test
-   server (commands: `agent/docs/test-server.md`), never on this PC; if `mcp-server.js`
+3. **Before every commit that touches the launcher or its tests:** `npm test`
+   (`tests/launcher.test.cjs`, this repo's only test file, so it is also the changed-tests run)
+   green, run on the owner's test server (commands: `agent/docs/test-server.md`), never on this
+   PC; docs-only commits need no run; if `mcp-server.js`
    changed, run it once; if a script changed, run the changed subcommand once — the scripts are
    the first thing a real user hits.
 4. **Every commit is immediately followed by a push.** Conventional messages (`feat:`, `fix:`,
@@ -49,7 +51,7 @@ This section is byte-identical in the `AGENTS.md` of all four repos; change it i
 - **Two rule files per repo: `AGENTS.md` and its byte-identical copy `CLAUDE.md`** (`cp AGENTS.md CLAUDE.md`, same commit). Keep them under 40,000 characters (Claude Code warns past that); long background belongs in `docs/agent-notes.md`.
 
 **Tests**
-- **No test suite runs on the owner's local PC**, not even one file. Every suite runs on the owner's test servers, from a tmpfs copy, through the one test queue, `sagent-test [--pg] <cmd>`: it spreads the runs over every test host's slots (each host's slot count is a file read at every look) and runs each in a container; a suite its runner image cannot run still uses the older `sagent-test-slot`, as the repo's own section says. Remove the copy afterwards. **Start a run as one background call and never poll it**: the waiting happens inside the command, which ends when the run does. **Never write your own wait loop** for a slot, a lock or another agent's containers; no load guard or threshold; never kill a run already going. Lint, typecheck and syntax checks locally are fine; docs-only changes need no run.
+- **No test suite runs on the owner's local PC**, not even one file. Every suite runs on the owner's test servers, from a tmpfs copy, through the one test queue, `sagent-test [--pg] <cmd>`: it spreads the runs over every test host's slots (each host's slot count is a file read at every look) and runs each in a container; a suite its runner image cannot run still uses the older `sagent-test-slot`, as the repo's own section says. Remove the copy afterwards. **Start a run as one background call and never poll it**: the waiting happens inside the command, which ends when the run does. **Never write your own wait loop** for a slot, a lock or another agent's containers; no load guard or threshold; never kill a run already going. Lint, typecheck and syntax checks locally are fine; docs-only changes need no run. **Agents never run a full suite** (owner 2026-12-08: "They should not do FULL TEST"): only the tests for what the branch changed (.NET classes by `--filter`, the web test files, the fleet test modules, the Companion test files). Full suites run only at the release gate (the release role's test step).
 - **Assert the success a change claims.** A "did not crash" check, or an assertion that greps for its own patch, tests nothing.
 - **Never ask the owner to test** on a real phone or account: verify with captured replies and the test accounts on the test server. Never log a Zalo test account in on the local PC.
 
