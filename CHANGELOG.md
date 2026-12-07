@@ -12,7 +12,7 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [2.3.1] — 2026-12-07
 
-Installs engine 3.9.1 (pinned exactly in `package.json`): a request from the account's Companion with the header `X-Zalo-Call: none` answers none of its calls and acts for the owner, `zalo_inbox` `done` with `callId` closes only that call, and `done` takes `msgId` so a call a newer message came on stays open (`kept`) (see the engine's CHANGELOG).
+Installs engine 3.9.1 (pinned exactly in `package.json`): a request from the account's Companion with the header `X-Zalo-Call: none` answers none of its calls and acts for the owner (unless it names a `callId`, which makes it that call's request again), `zalo_inbox` `done` with `callId` closes only that call, and `done` takes `msgId` so a call a newer message came on stays open (`kept`) (see the engine's CHANGELOG).
 
 #### Changed
 
