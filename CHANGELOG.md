@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.4.0] — 2026-12-08
+
+Installs engine 3.10.0 (pinned exactly in `package.json`): the admin API reads a Zalo Bot's own name from its token before it is linked (`POST /access/<ownId>/bots/check`), the owner's own request gives a routed agent every guideline (the ones about the conversation's other person first), and an account's `logging.supportContent` grant shows the incoming messages at the default log level (see the engine's CHANGELOG).
+
+#### Changed
+
+- The README's engine note names the engine this release installs (3.10.0).
+
 ## [2.3.2] — 2026-12-07
 
 Installs engine 3.9.2 (pinned exactly in `package.json`): `@[userId]` tags in a caption (a photo, a file, a link, a video) now tag the person on the phones too; `msg send-voice` sends a local `.aac`/`.m4a` file; two accounts of one owner never wake each other's AI, and an AI message is never taken for a person on any account (`routing.aiMarks`, `routing.peers`, `routing.callNames`, `zalo_inbox` `origin`) (see the engine's CHANGELOG).
