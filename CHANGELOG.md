@@ -10,9 +10,17 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.4.1] — 2026-12-08
+
+Installs engine 3.10.1 (pinned exactly in `package.json`): a route's trigger is a list of words (`match.trigger.words`, at most 10), and a `#word` calls from anywhere in a message (a route's word, an agent's short name or a call name such as `#AI`; two different responders named that way call none) (see the engine's CHANGELOG).
+
+#### Changed
+
+- The README's engine note names the engine this release installs (3.10.1).
+
 ## [2.4.0] — 2026-12-08
 
-Installs engine 3.10.0 (pinned exactly in `package.json`): the admin API reads a Zalo Bot's own name from its token before it is linked (`POST /access/<ownId>/bots/check`), the owner's own request gives a routed agent every guideline (the ones about the conversation's other person first), and an account's `logging.supportContent` grant shows the incoming messages at the default log level (see the engine's CHANGELOG).
+Installs engine 3.10.0 (pinned exactly in `package.json`): the admin API reads a Zalo Bot's own name from its token before it is linked (`POST /access/<ownId>/bots/check`), the owner's own request gives a routed agent every guideline (narrowest first: the conversation's, then its other person's, then the rest), and an account's `logging.supportContent` grant shows the incoming messages at the default log level (see the engine's CHANGELOG).
 
 #### Changed
 
