@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.5.0] — 2026-12-10
+
+Installs engine 3.11.0 (pinned exactly in `package.json`): the owner's Behaviour rules alone decide what an agent may do, and no conversation is assigned, claimed or opened any more; every tool takes `forMsgId`, the message a tool call answers, decided by that message's sender's rule; a tool call naming no message acts as the owner on every signed-in connection, and only an agent on a server that asks for no token is refused conversation content (`FOR_MSG_REQUIRED`); a Zalo Bot answers with a notice while its account is open elsewhere, and a daemon started after a kick stays off Zalo until it is taken back (`fleet start|restart --take-back`); idle HTTP connections are kept 75 s, so a proxy in front no longer gets a reset and a 502 (see the engine's CHANGELOG).
+
+#### Changed
+
+- The README's engine note names the engine this release installs (3.11.0).
+
 ## [2.4.1] — 2026-12-08
 
 Installs engine 3.10.1 (pinned exactly in `package.json`): a route's trigger is a list of words (`match.trigger.words`, at most 10), and a `#word` calls from anywhere in a message (a route's word, an agent's short name or a call name such as `#AI`; two different responders named that way call none) (see the engine's CHANGELOG).
