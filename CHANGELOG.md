@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.7.0] — 2026-12-13
+
+Installs engine 3.13.0 (pinned exactly in `package.json`): in a group, each account's responders get only what is addressed to that account (a message addressed elsewhere, or the owner's own group message that calls no one, goes to nobody); a real Zalo mention of the account calls its Companion (`routing.mentionCalls`); a responder's call words take `@`, `#` or both (`routing.callForms`) (see the engine's CHANGELOG).
+
+#### Changed
+
+- The README's engine note names the engine this release installs (3.13.0).
+
 ## [2.6.0] — 2026-12-13
 
 Installs engine 3.12.0 (pinned exactly in `package.json`): a Zalo Bot's notices while its account is open elsewhere take two more keys, `bots.kickedNotice.timeZone` (the IANA time zone `{since}` is told in; unset: `Asia/Ho_Chi_Minh`, as before) and `bots.kickedNotice.ownerSignedOut` (the owner's text when the account was signed out; unset: `owner`, as before) (see the engine's CHANGELOG).
