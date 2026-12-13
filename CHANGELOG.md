@@ -190,7 +190,22 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v2.2.3...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v2.8.0...v2.0-dev
+[2.8.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.8.0
+[2.7.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.7.0
+[2.6.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.6.0
+[2.5.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.5.0
+[2.4.1]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.4.1
+[2.4.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.4.0
+[2.3.2]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.3.2
+[2.3.1]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.3.1
+[2.3.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.3.0
+[2.2.9]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.9
+[2.2.8]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.8
+[2.2.7]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.7
+[2.2.6]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.6
+[2.2.5]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.5
+[2.2.4]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.4
 [2.2.3]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.3
 [2.2.2]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.2
 [2.2.1]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.1
