@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.6.0] — 2026-12-13
+
+Installs engine 3.12.0 (pinned exactly in `package.json`): a Zalo Bot's notices while its account is open elsewhere take two more keys, `bots.kickedNotice.timeZone` (the IANA time zone `{since}` is told in; unset: `Asia/Ho_Chi_Minh`, as before) and `bots.kickedNotice.ownerSignedOut` (the owner's text when the account was signed out; unset: `owner`, as before) (see the engine's CHANGELOG).
+
+#### Changed
+
+- The README's engine note names the engine this release installs (3.12.0).
+
 ## [2.5.0] — 2026-12-10
 
 Installs engine 3.11.0 (pinned exactly in `package.json`): the owner's Behaviour rules alone decide what an agent may do, and no conversation is assigned, claimed or opened any more; every tool takes `forMsgId`, the message a tool call answers, decided by that message's sender's rule; a tool call naming no message acts as the owner on every signed-in connection, and only an agent on a server that asks for no token is refused conversation content (`FOR_MSG_REQUIRED`); a Zalo Bot answers with a notice while its account is open elsewhere, and a daemon started after a kick stays off Zalo until it is taken back (`fleet start|restart --take-back`); idle HTTP connections are kept 75 s, so a proxy in front no longer gets a reset and a 502 (see the engine's CHANGELOG).
