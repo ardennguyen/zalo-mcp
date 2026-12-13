@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.8.0] — 2026-12-14
+
+Installs engine 3.14.0 (pinned exactly in `package.json`). In a group, a plain-name call to another user's assistant ("Bot B, hi") now counts as addressed elsewhere. The call words of the agent handling My Documents honour `routing.callForms`. A send made by a CLI command beside the daemon, or one brought back by a catch-up, is known as the engine's own message and never as the owner typing (see the engine's CHANGELOG).
+
+#### Changed
+
+- The README's engine note names the engine this release installs (3.14.0).
+
 ## [2.7.0] — 2026-12-13
 
 Installs engine 3.13.0 (pinned exactly in `package.json`): in a group, each account's responders get only what is addressed to that account (a message addressed elsewhere, or the owner's own group message that calls no one, goes to nobody); a real Zalo mention of the account calls its Companion (`routing.mentionCalls`); a responder's call words take `@`, `#` or both (`routing.callForms`) (see the engine's CHANGELOG).
