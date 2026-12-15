@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.10.0] — 2026-12-15
+
+Installs engine 3.16.0 (pinned exactly in `package.json`). Forgetting a conversation (`conv forget`, `zalo_conversation` `forget`) now deletes its whole downloaded media folder and reports true counts; an account stopped through the fleet controller's admin API stays stopped until an explicit start (a Zalo Bot wake, the lease reconciler and the systemd unit leave it down; the daemon exits 6, which units written by the engine's `fleet generate` now keep down). See the engine's CHANGELOG.
+
+#### Changed
+
+- The README's engine note names the engine this release installs (3.16.0).
+
 ## [2.9.0] — 2026-12-15
 
 Installs engine 3.15.0 (pinned exactly in `package.json`). A phone restore decodes Zalo's new sync protocol build again (the engine now runs on google-protobuf 4.0.3), and batches that arrive but do not decode end the run as `decode-failed` instead of being reported as an empty window (see the engine's CHANGELOG).
@@ -198,7 +206,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v2.9.0...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v2.10.0...v2.0-dev
+[2.10.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.10.0
 [2.9.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.9.0
 [2.8.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.8.0
 [2.7.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.7.0
