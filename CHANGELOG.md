@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.9.0] — 2026-12-15
+
+Installs engine 3.15.0 (pinned exactly in `package.json`). A phone restore decodes Zalo's new sync protocol build again (the engine now runs on google-protobuf 4.0.3), and batches that arrive but do not decode end the run as `decode-failed` instead of being reported as an empty window (see the engine's CHANGELOG).
+
+#### Changed
+
+- The README's engine note names the engine this release installs (3.15.0).
+
 ## [2.8.0] — 2026-12-14
 
 Installs engine 3.14.0 (pinned exactly in `package.json`). In a group, a plain-name call to another user's assistant ("Bot B, hi") now counts as addressed elsewhere. The call words of the agent handling My Documents honour `routing.callForms`. A send made by a CLI command beside the daemon, or one brought back by a catch-up, is known as the engine's own message and never as the owner typing (see the engine's CHANGELOG).
@@ -190,7 +198,23 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v2.2.3...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v2.9.0...v2.0-dev
+[2.9.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.9.0
+[2.8.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.8.0
+[2.7.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.7.0
+[2.6.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.6.0
+[2.5.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.5.0
+[2.4.1]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.4.1
+[2.4.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.4.0
+[2.3.2]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.3.2
+[2.3.1]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.3.1
+[2.3.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.3.0
+[2.2.9]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.9
+[2.2.8]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.8
+[2.2.7]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.7
+[2.2.6]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.6
+[2.2.5]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.5
+[2.2.4]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.4
 [2.2.3]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.3
 [2.2.2]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.2
 [2.2.1]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.2.1
