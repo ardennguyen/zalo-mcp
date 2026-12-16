@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.10.2] — 2026-12-16
+
+Installs engine 3.16.2 (pinned exactly in `package.json`). An account Zalo locked or restricted is its own state, `locked`, held with no Zalo connection until its owner acts (requests refused `ACCOUNT_LOCKED`). See the engine's CHANGELOG.
+
+#### Changed
+
+- The README's engine note names the engine this release installs (3.16.2).
+
 ## [2.10.1] — 2026-12-16
 
 Installs engine 3.16.1 (pinned exactly in `package.json`). A daemon whose saved login Zalo refuses at start now stays up signed out (its port and status served, requests refused `SIGNED_OUT`) instead of exiting 1 and being restarted in a loop; `listen` exits 4. See the engine's CHANGELOG.
