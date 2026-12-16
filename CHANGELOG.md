@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.10.1] — 2026-12-16
+
+Installs engine 3.16.1 (pinned exactly in `package.json`). A daemon whose saved login Zalo refuses at start now stays up signed out (its port and status served, requests refused `SIGNED_OUT`) instead of exiting 1 and being restarted in a loop; `listen` exits 4. See the engine's CHANGELOG.
+
+#### Changed
+
+- The README's engine note names the engine this release installs (3.16.1).
+
 ## [2.10.0] — 2026-12-15
 
 Installs engine 3.16.0 (pinned exactly in `package.json`). Forgetting a conversation (`conv forget`, `zalo_conversation` `forget`) now deletes its whole downloaded media folder and reports true counts; an account stopped through the fleet controller's admin API stays stopped until an explicit start (a Zalo Bot wake, the lease reconciler and the systemd unit leave it down; the daemon exits 6, which units written by the engine's `fleet generate` now keep down). See the engine's CHANGELOG.
