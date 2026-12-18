@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.10.3] — 2026-12-18
+
+Installs engine 3.16.3 (pinned exactly in `package.json`). Reminders, notes and polls are open to a `reply` caller for their everyday actions (`zalo_reminder` `create`, `zalo_note` `create`, `zalo_poll` `create`, `vote`, `unvote`, `add_options`, `share`); editing, removing, pinning and locking still need `full`. See the engine's CHANGELOG.
+
+#### Changed
+
+- The README's engine note names the engine this release installs (3.16.3).
+
 ## [2.10.2] — 2026-12-16
 
 Installs engine 3.16.2 (pinned exactly in `package.json`). An account Zalo locked or restricted is its own state, `locked`, held with no Zalo connection until its owner acts (requests refused `ACCOUNT_LOCKED`). See the engine's CHANGELOG.
@@ -222,7 +230,10 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v2.10.0...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v2.10.3...v2.0-dev
+[2.10.3]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.10.3
+[2.10.2]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.10.2
+[2.10.1]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.10.1
 [2.10.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.10.0
 [2.9.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.9.0
 [2.8.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.8.0
