@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [2.11.0] — 2026-12-22
+
+Installs engine 3.17.0 (pinned exactly in `package.json`). A restore decrypts the phone's data with the engine's own decryptor and protobuf schema (the downloaded module kept as the fallback chunk by chunk) and falls back to the newest cached decryption assets when they cannot be fetched; the protocol version follows Zalo's current one by itself; a running daemon fetches the account's zCloud key on its own; the Companion can hand a message to another agent (`zalo_inbox` `handoff`); a reply quoting an agent's message goes back to that agent, and the owner's own reply calls an agent only by quoting a message that agent sent. See the engine's CHANGELOG.
+
+#### Changed
+
+- The README's engine note names the engine this release installs (3.17.0).
+
 ## [2.10.3] — 2026-12-18
 
 Installs engine 3.16.3 (pinned exactly in `package.json`). Reminders, notes and polls are open to a `reply` caller for their everyday actions (`zalo_reminder` `create`, `zalo_note` `create`, `zalo_poll` `create`, `vote`, `unvote`, `add_options`, `share`); editing, removing, pinning and locking still need `full`. See the engine's CHANGELOG.
@@ -230,7 +238,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v2.10.3...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v2.11.0...v2.0-dev
+[2.11.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.11.0
 [2.10.3]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.10.3
 [2.10.2]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.10.2
 [2.10.1]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.10.1
