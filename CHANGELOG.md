@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+#### Added
+
+- **`zalo-mcp init`** sets up AI clients (a wrapper command; the engine has no `init` of its own). `--skills claude|agents|both` copies the engine's Agent Skills (`skills/<name>/`) into `.claude/skills` (Claude Code) and/or `.agents/skills` (Codex, Antigravity), of the project (`--dir`, default the current folder) or the user (`--scope user`); `--only` picks some; a folder of the same name that is not that skill is left alone unless `--force`. `--client claude|codex|antigravity` adds this server to the client's config and keeps everything else in the file: Claude Code's project `.mcp.json` (with `--scope user` it prints the `claude mcp add` command), Codex's `config.toml` (`[mcp_servers.<name>]` with `tool_timeout_sec = 330`, `startup_timeout_sec`, `default_tools_approval_mode = "writes"` and the read-only tools approved), Antigravity's `mcp_config.json` (`timeoutSeconds: 330`; prints the `permissions.allow` rules). `--account <id>` for a local server, `--url` (+ `--token-env`, default `ZALO_MCP_TOKEN`) for an HTTP one: the token stays a variable where the client expands one, and is written only into Antigravity's file (mode 600), never printed. An existing server of the same name is kept unless `--force`. Skills need an engine release that ships `skills/`; `init` says so when the installed one does not.
+
+#### Changed
+
+- **README: Claude Code reads MCP servers from `.mcp.json` or `claude mcp add`**, not `~/.claude/settings.json` as the README said; new Codex and Antigravity sections and the Agent Skills.
+
 ## [2.11.0] — 2026-12-22
 
 Installs engine 3.17.0 (pinned exactly in `package.json`). A restore decrypts the phone's data with the engine's own decryptor and protobuf schema (the downloaded module kept as the fallback chunk by chunk) and falls back to the newest cached decryption assets when they cannot be fetched; the protocol version follows Zalo's current one by itself; a running daemon fetches the account's zCloud key on its own; the Companion can hand a message to another agent (`zalo_inbox` `handoff`); a reply quoting an agent's message goes back to that agent, and the owner's own reply calls an agent only by quoting a message that agent sent. See the engine's CHANGELOG.
