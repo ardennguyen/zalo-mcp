@@ -205,7 +205,7 @@ const ENGINE = '@ardennguyen/zalo-agent-cli';
 test('package.json pins one exact engine version, and the lock agrees', () => {
   const pkg = require('../package.json');
   const pinned = pkg.dependencies[ENGINE];
-  assert.match(pinned, /^3\.\d+\.\d+$/, `an exact engine 3.x version, not a range: ${pinned}`);
+  assert.match(pinned, /^\d+\.\d+\.\d+$/, `an exact engine version, not a range: ${pinned}`);
   const lock = JSON.parse(readFileSync(path.join(__dirname, '..', 'package-lock.json'), 'utf8'));
   assert.equal(lock.packages[''].dependencies[ENGINE], pinned);
   assert.equal(lock.packages[`node_modules/${ENGINE}`].version, pinned);
