@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { mkdtempSync, mkdirSync, copyFileSync, cpSync, writeFileSync, rmSync, readFileSync, chmodSync } = require('node:fs');
+const { mkdtempSync, mkdirSync, copyFileSync, cpSync, writeFileSync, rmSync, readFileSync, readdirSync, chmodSync } = require('node:fs');
 const { tmpdir } = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
@@ -330,6 +330,36 @@ test('init --skills both copies every skill, references included, to .claude/ski
   // It never reached the engine: the stand-in would have printed its argv.
   assert.doesNotMatch(result.stdout, /^\[/m);
   assert.match(result.stdout, /zalo-messaging, zalo-official/);
+}));
+
+// zalo-cli is for an agent in a shell: the engine never serves it over MCP, and init installs it only when asked.
+const CLI_SKILL = '---\nname: zalo-cli\ndescription: The CLI. Use it in a shell.\nmetadata: {"mcp": "false", "openclaw": {}}\n---\n\n# zalo-cli\n';
+const SKILLS_WITH_CLI = {
+  ...SKILLS,
+  'zalo-cli': { 'SKILL.md': CLI_SKILL, 'references/msg.md': '# msg\n' },
+  'zalo-shell-extra': { 'SKILL.md': SKILL('zalo-shell-extra').replace('description:', 'metadata: {"mcp": "false"}\ndescription:') },
+};
+
+test('init --skills installs the MCP skills only; --cli or --only zalo-cli adds the CLI skill', () => withTmp((dir) => {
+  const skillsDir = path.join(dir, '.claude', 'skills');
+  const plain = run(['init', '--skills', 'claude', '--dir', dir], true, ENGINE_ECHO, { skills: SKILLS_WITH_CLI });
+  assert.equal(plain.status, 0, plain.stderr);
+  assert.deepEqual(readdirSync(skillsDir).sort(), ['zalo-messaging', 'zalo-official']);
+  assert.match(plain.stdout, /Skills \(2,/);
+
+  const withCli = run(['init', '--skills', 'claude', '--cli', '--dir', dir], true, ENGINE_ECHO, { skills: SKILLS_WITH_CLI });
+  assert.equal(withCli.status, 0, withCli.stderr);
+  assert.deepEqual(readdirSync(skillsDir).sort(), ['zalo-cli', 'zalo-messaging', 'zalo-official', 'zalo-shell-extra']);
+  assert.equal(readFileSync(path.join(skillsDir, 'zalo-cli', 'references', 'msg.md'), 'utf8'), '# msg\n');
+
+  rmSync(skillsDir, { recursive: true, force: true });
+  const named = run(['init', '--skills', 'claude', '--only', 'zalo-cli', '--dir', dir], true, ENGINE_ECHO, { skills: SKILLS_WITH_CLI });
+  assert.equal(named.status, 0, named.stderr);
+  assert.deepEqual(readdirSync(skillsDir), ['zalo-cli']);
+
+  const alone = run(['init', '--cli', '--dir', dir], true, ENGINE_ECHO, { skills: SKILLS_WITH_CLI });
+  assert.equal(alone.status, 2);
+  assert.match(alone.stderr, /--cli goes with --skills/);
 }));
 
 test('init --skills --only installs just those, replaces its own older copy, and refuses an unknown name', () => withTmp((dir) => {

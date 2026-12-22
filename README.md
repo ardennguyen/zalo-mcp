@@ -225,12 +225,13 @@ Qua HTTP: `"serverUrl"` và `"headers": {"Authorization": "Bearer <token>"}` (An
 
 ### 5. Skills cho AI agent
 
-Engine kèm theo các Agent Skill nhỏ (`skills/`: nhắn tin, lịch sử và tìm kiếm, sync và media, nhóm và bạn bè, thao tác được bảo vệ, nhiều agent trên một tài khoản, API chính thức, cài đặt tài khoản, CLI). Cài chúng vào nơi client đọc:
+Engine kèm theo tám Agent Skill nhỏ cho client MCP (`skills/`: nhắn tin, lịch sử và tìm kiếm, sync và media, nhóm và bạn bè, thao tác được bảo vệ, nhiều agent trên một tài khoản, API chính thức, cài đặt tài khoản), cùng `zalo-cli` cho agent dùng CLI trong shell (và ClawHub). Client MCP không cần `zalo-cli`: các lệnh CLI đã là tool `zalo_*`, nên server không đưa nó qua MCP và `init` chỉ cài nó khi được yêu cầu (`--cli`, hoặc ghi tên trong `--only`). Cài chúng vào nơi client đọc:
 
 ```bash
 zalo-mcp init --skills claude            # .claude/skills của dự án (Claude Code)
 zalo-mcp init --skills agents --scope user   # ~/.agents/skills (Codex, Antigravity)
 zalo-mcp init --skills both --only zalo-messaging,zalo-guarded-actions
+zalo-mcp init --skills agents --cli          # thêm zalo-cli, cho agent chạy zalo-agent trong shell
 ```
 
 Cần bản engine có thư mục `skills/`; `init` báo khi bản đang cài chưa có. Chi tiết: [docs/skills.vi.md](https://github.com/ardennguyen/zalo-agent-cli/blob/main/docs/skills.vi.md).
@@ -463,12 +464,13 @@ Over HTTP: `url = "https://…/mcp"` and `bearer_token_env_var = "ZALO_MCP_TOKEN
 
 Over HTTP: `"serverUrl"` and `"headers": {"Authorization": "Bearer <token>"}` (Antigravity does not expand environment variables in this file; `init --url` writes the token from `$ZALO_MCP_TOKEN` and sets the file to mode 600). To run the read-only tools without asking, add `"mcp(zalo/zalo_get_messages)"`, … to `permissions.allow` in `~/.gemini/antigravity-cli/settings.json` ([sample](https://github.com/ardennguyen/zalo-agent-cli/blob/main/docs/config-samples/clients/antigravity-permissions.json)).
 
-**Agent Skills:** the engine ships small Agent Skills (`skills/`: messaging, history and search, sync and media, groups and friends, guarded actions, several agents on one account, the official APIs, account settings, the CLI). Install them where your client reads them:
+**Agent Skills:** the engine ships eight small Agent Skills for MCP clients (`skills/`: messaging, history and search, sync and media, groups and friends, guarded actions, several agents on one account, the official APIs, account settings), and `zalo-cli` for an agent that runs the CLI in a shell (and ClawHub). An MCP client does not need `zalo-cli`: the CLI commands are already its `zalo_*` tools, so the server does not offer it over MCP and `init` installs it only when asked (`--cli`, or by name in `--only`). Install them where your client reads them:
 
 ```bash
 zalo-mcp init --skills claude                  # the project's .claude/skills (Claude Code)
 zalo-mcp init --skills agents --scope user     # ~/.agents/skills (Codex, Antigravity)
 zalo-mcp init --skills both --only zalo-messaging,zalo-guarded-actions
+zalo-mcp init --skills agents --cli            # add zalo-cli, for an agent that runs zalo-agent in a shell
 ```
 
 It needs an engine release that ships `skills/`; `init` says so when the installed one does not. Details: [docs/skills.md](https://github.com/ardennguyen/zalo-agent-cli/blob/main/docs/skills.md).

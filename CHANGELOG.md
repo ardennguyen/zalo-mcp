@@ -16,6 +16,7 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 #### Changed
 
+- **`init --skills` installs the skills for MCP clients only**; `zalo-cli`, the skill for an agent that runs the CLI in a shell, comes with `--cli` (or by name in `--only`). A skill is for shell use when its frontmatter metadata says `"mcp": "false"` (the engine leaves such a skill out of its MCP skills list too); `zalo-cli` counts as one by name for engines released before that marker.
 - **README: Claude Code reads MCP servers from `.mcp.json` or `claude mcp add`**, not `~/.claude/settings.json` as the README said; new Codex and Antigravity sections and the Agent Skills.
 
 ## [2.11.0] — 2026-12-22
