@@ -135,6 +135,13 @@ const cliPkg = JSON.parse(fs.readFileSync(cliPkgPath, 'utf8'));
 const cliBinRelative = typeof cliPkg.bin === 'string' ? cliPkg.bin : cliPkg.bin['zalo-agent'];
 const cliEntryPoint = path.join(cliDir, cliBinRelative);
 
+// `zalo-mcp init`: install the engine's Agent Skills and AI client configs (init.js). The engine has no `init` command
+// of its own (`oa init` is a subcommand), so nothing that reached the engine before is taken from it.
+if (firstArg === 'init') {
+  const { runInit } = require('./init.js');
+  process.exit(runInit(userArgs.slice(userArgs.indexOf('init') + 1), { engineDir: cliDir }));
+}
+
 // CLI pass-through mode: forward all commands and arguments directly to zalo-agent-cli
 if (!isMcpServerMode) {
   const child = spawn(process.execPath, [cliEntryPoint, ...userArgs], {

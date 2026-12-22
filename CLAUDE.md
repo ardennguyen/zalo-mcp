@@ -6,7 +6,8 @@ edit this file and copy it over the other in the same commit (`cp AGENTS.md CLAU
 ## What this repo is
 
 `@ardennguyen/zalo-mcp` is a **thin launcher** around the engine `@ardennguyen/zalo-agent-cli`:
-`mcp-server.js` (forwards every flag and subcommand to `zalo-agent`), `zalo-mcp.ps1` / `zalo-mcp.sh`
+`mcp-server.js` (forwards every flag and subcommand to `zalo-agent`, except its own `init`), `init.js`
+(`zalo-mcp init`: copies the engine's `skills/` and writes AI client configs), `zalo-mcp.ps1` / `zalo-mcp.sh`
 (one-folder install/update/clean), `README.md`, `.env.example`, `docs/account-pinning.{md,vi.md}`.
 It contains **no engine code**. Engine work, the command reference, the MCP tool list, installation
 and OA docs all live in the sibling `zalo-agent-cli` repo — this repo points to them and does not

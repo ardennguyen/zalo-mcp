@@ -22,7 +22,7 @@ Gói cài đặt độc lập **Model Context Protocol (MCP)** server và CLI wr
 Trước khi cài đặt, hãy đảm bảo máy bạn đã có:
 *   **Node.js**: Khuyến nghị 26 LTS; từ 22.19 trở lên đều chạy được (Bắt buộc cho MCP server và CLI; engine 3.0 yêu cầu `>=22.19.0`).
 *   **Git**: Cần thiết để clone các bản cập nhật phụ thuộc.
-*   **`@ardennguyen/zalo-agent-cli`**: `zalo-mcp` 2.11.0 cài đúng engine `3.17.0`. Mỗi bản wrapper ghim đúng một phiên bản engine đã được thử cùng nó, ghi chính xác trong `package.json` (không phải một khoảng phiên bản): `npm install -g`, trình cài 1-click và lệnh `update` đều cài đúng phiên bản đó, không phải bản engine mới nhất trên npm. Từ 3.0.0 engine chạy trên lớp giao thức Zalo riêng (không còn zca-js); engine 3.13.0 cung cấp **39 MCP tool**: mọi lệnh CLI đều có một thao tác MCP, kể cả các lệnh Official Account, ZBS và Social qua `zalo_official`. Tool và cờ mới của engine chỉ dùng được qua `zalo-mcp` sau khi bạn cập nhật (`.\zalo-mcp.ps1 update` / `./zalo-mcp.sh update`, hoặc `npm install -g @ardennguyen/zalo-mcp@latest` nếu cài toàn cục). Các wrapper 2.0.5–2.0.9 chạy engine 2.5.x. Lịch sử phiên bản: [CHANGELOG.md](CHANGELOG.md).
+*   **`@ardennguyen/zalo-agent-cli`**: `zalo-mcp` 3.0.0 cài đúng engine `4.0.0`. Mỗi bản wrapper ghim đúng một phiên bản engine đã được thử cùng nó, ghi chính xác trong `package.json` (không phải một khoảng phiên bản): `npm install -g`, trình cài 1-click và lệnh `update` đều cài đúng phiên bản đó, không phải bản engine mới nhất trên npm. Từ 3.0.0 engine chạy trên lớp giao thức Zalo riêng (không còn zca-js); engine 3.13.0 cung cấp **39 MCP tool**: mọi lệnh CLI đều có một thao tác MCP, kể cả các lệnh Official Account, ZBS và Social qua `zalo_official`. Engine 4.0 chạy trên thư viện MCP 2.x (giao thức 2026-07-28, vẫn phục vụ 2025-11-25 và cũ hơn) và đổi cách gọi agent: tool không còn nhận `callId` (dùng `forMsgId`), trong nhóm phải nhắc (mention) tài khoản trước khi gọi, agent chỉ được gọi bằng từ kích hoạt (trigger) của route; xem mục "Upgrading from 3.x" trong CHANGELOG của engine. Tool và cờ mới của engine chỉ dùng được qua `zalo-mcp` sau khi bạn cập nhật (`.\zalo-mcp.ps1 update` / `./zalo-mcp.sh update`, hoặc `npm install -g @ardennguyen/zalo-mcp@latest` nếu cài toàn cục). Các wrapper 2.0.5–2.0.9 chạy engine 2.5.x. Lịch sử phiên bản: [CHANGELOG.md](CHANGELOG.md).
 
 > [!IMPORTANT]
 > **Engine 3.0 đã đổi hợp đồng MCP.** Client viết cho 2.x cần đổi theo:
@@ -141,9 +141,15 @@ Mọi thông tin xác thực đều được lưu cục bộ và an toàn trên 
 
 Khi chạy `zalo-mcp` (hoặc `node mcp-server.js`) **không có tên lệnh con** (chỉ kèm các cờ như `--account`, `--http`, `--auth`, `--host`, `--public-url`, `--cert`/`--key`, `--config`, `-w/--webhook`, `--webhook-secret`, `--no-self-heal`, `--no-delivered-receipts`, `--log-level`), chương trình sẽ tự động khởi chạy `zalo-agent mcp start` (`--auth` vẫn dùng được nhưng làm lộ token trong `ps`; hãy dùng `ZALO_MCP_AUTH_TOKEN`). Dòng log khởi động che giá trị của `--auth`, `--client-secret`, `--webhook-secret` và `--webhook`. Xem chi tiết [Ghim tài khoản (`--account <ID>`)](docs/account-pinning.vi.md).
 
-### 1. Claude Code (`~/.claude/settings.json`)
+### 1. Claude Code (`.mcp.json` hoặc `claude mcp add`)
 
-**Sử dụng lệnh `zalo-mcp` toàn cục (1 tài khoản):**
+Claude Code đọc MCP server của một dự án từ tệp `.mcp.json` ở thư mục gốc dự án, và server của riêng bạn (mọi dự án) từ lệnh `claude mcp add --scope user …`; không đặt chúng trong `~/.claude/settings.json`. Cách nhanh nhất: `zalo-mcp init --client claude` (ghi `.mcp.json` của thư mục hiện tại; `--account <ID>` cho một tài khoản, `--scope user` in ra lệnh `claude mcp add` cần chạy).
+
+```bash
+claude mcp add --scope user zalo -- zalo-mcp --account <ID>
+```
+
+**Nội dung `.mcp.json` với lệnh `zalo-mcp` toàn cục (1 tài khoản):**
 ```json
 {
   "mcpServers": {
@@ -191,6 +197,44 @@ Thêm MCP server mới trong settings của Cursor:
 *   **Name:** `zalo`
 *   **Type:** `stdio`
 *   **Command:** `zalo-mcp` *(hoặc `zalo-mcp --account <ID>`, hoặc `node /đường/dẫn/tuyệt/đối/zalo-mcp/mcp-server.js`)*
+
+### 3. Codex (`~/.codex/config.toml`)
+
+`zalo-mcp init --client codex --scope user [--account <ID>]` thêm bảng `[mcp_servers.zalo]` vào `~/.codex/config.toml` (giữ nguyên phần còn lại), hoặc tự viết:
+
+```toml
+[mcp_servers.zalo]
+command = "zalo-mcp"
+args = ["--account", "<ID>"]
+tool_timeout_sec = 330      # zalo_wait_for_message chờ tới 300 giây; mặc định của Codex là 60
+startup_timeout_sec = 30
+default_tools_approval_mode = "writes"
+```
+
+Qua HTTP: `url = "https://…/mcp"` và `bearer_token_env_var = "ZALO_MCP_TOKEN"` thay cho `command`/`args`. Mẫu đầy đủ (cho phép các tool chỉ đọc chạy không cần hỏi): [codex-stdio.toml](https://github.com/ardennguyen/zalo-agent-cli/blob/main/docs/config-samples/clients/codex-stdio.toml), [codex-http.toml](https://github.com/ardennguyen/zalo-agent-cli/blob/main/docs/config-samples/clients/codex-http.toml).
+
+### 4. Antigravity (`~/.gemini/config/mcp_config.json`)
+
+`zalo-mcp init --client antigravity --scope user [--account <ID>]` (hoặc không có `--scope user`: `<dự án>/.agents/mcp_config.json`):
+
+```json
+{ "mcpServers": { "zalo": { "command": "zalo-mcp", "args": ["--account", "<ID>"], "timeoutSeconds": 330 } } }
+```
+
+Qua HTTP: `"serverUrl"` và `"headers": {"Authorization": "Bearer <token>"}` (Antigravity không thay biến môi trường trong tệp này; `init --url` ghi token từ `$ZALO_MCP_TOKEN` và đặt quyền tệp 600). Để các tool chỉ đọc chạy không cần hỏi, thêm `"mcp(zalo/zalo_get_messages)"`, … vào `permissions.allow` trong `~/.gemini/antigravity-cli/settings.json` ([mẫu](https://github.com/ardennguyen/zalo-agent-cli/blob/main/docs/config-samples/clients/antigravity-permissions.json)).
+
+### 5. Skills cho AI agent
+
+Engine kèm theo tám Agent Skill nhỏ cho client MCP (`skills/`: nhắn tin, lịch sử và tìm kiếm, sync và media, nhóm và bạn bè, thao tác được bảo vệ, nhiều agent trên một tài khoản, API chính thức, cài đặt tài khoản), cùng `zalo-cli` cho agent dùng CLI trong shell (và ClawHub). Client MCP không cần `zalo-cli`: các lệnh CLI đã là tool `zalo_*`, nên server không đưa nó qua MCP và `init` chỉ cài nó khi được yêu cầu (`--cli`, hoặc ghi tên trong `--only`). Cài chúng vào nơi client đọc:
+
+```bash
+zalo-mcp init --skills claude            # .claude/skills của dự án (Claude Code)
+zalo-mcp init --skills agents --scope user   # ~/.agents/skills (Codex, Antigravity)
+zalo-mcp init --skills both --only zalo-messaging,zalo-guarded-actions
+zalo-mcp init --skills agents --cli          # thêm zalo-cli, cho agent chạy zalo-agent trong shell
+```
+
+Cần bản engine có thư mục `skills/`; `init` báo khi bản đang cài chưa có. Chi tiết: [docs/skills.vi.md](https://github.com/ardennguyen/zalo-agent-cli/blob/main/docs/skills.vi.md).
 
 ---
 
@@ -244,7 +288,7 @@ Self-contained **Model Context Protocol (MCP)** server and CLI wrapper for Zalo.
 
 *   **Node.js**: 26 LTS recommended; v22.19 or higher works (required for MCP server and CLI; engine 3.0 needs `>=22.19.0`).
 *   **Git**: Required to pull dependencies.
-*   **`@ardennguyen/zalo-agent-cli`**: `zalo-mcp` 2.11.0 installs engine `3.17.0` exactly. Each wrapper release pins the one engine version it was tested with, as an exact version in `package.json` (not a range): `npm install -g`, the 1-click installer and `update` all install exactly that version, not the newest engine on npm. Since 3.0.0 the engine runs on its own Zalo protocol layer (no zca-js); engine 3.13.0 serves **39 MCP tools**: every CLI command has an MCP action, the Official Account, ZBS and Social commands included through `zalo_official`. A new engine tool or flag reaches `zalo-mcp` once you update (`.\zalo-mcp.ps1 update` / `./zalo-mcp.sh update`, or `npm install -g @ardennguyen/zalo-mcp@latest` for a global install). Wrappers 2.0.5–2.0.9 run engine 2.5.x. Version history: [CHANGELOG.md](CHANGELOG.md).
+*   **`@ardennguyen/zalo-agent-cli`**: `zalo-mcp` 3.0.0 installs engine `4.0.0` exactly. Each wrapper release pins the one engine version it was tested with, as an exact version in `package.json` (not a range): `npm install -g`, the 1-click installer and `update` all install exactly that version, not the newest engine on npm. Since 3.0.0 the engine runs on its own Zalo protocol layer (no zca-js); engine 3.13.0 serves **39 MCP tools**: every CLI command has an MCP action, the Official Account, ZBS and Social commands included through `zalo_official`. Engine 4.0 runs on the 2.x MCP library (protocol 2026-07-28, with 2025-11-25 and older still served) and changes how agents are called: the tools no longer take `callId` (send `forMsgId`), a typed call in a group needs a mention of the account first, and an agent is called by its routes' trigger words only; see "Upgrading from 3.x" in the engine's CHANGELOG. A new engine tool or flag reaches `zalo-mcp` once you update (`.\zalo-mcp.ps1 update` / `./zalo-mcp.sh update`, or `npm install -g @ardennguyen/zalo-mcp@latest` for a global install). Wrappers 2.0.5–2.0.9 run engine 2.5.x. Version history: [CHANGELOG.md](CHANGELOG.md).
 
 > [!IMPORTANT]
 > **Engine 3.0 changed the MCP contract.** A client written for 2.x must switch:
@@ -346,9 +390,15 @@ Refresh tokens anytime with: `zalo-mcp oa refresh` (or `npm run oa:refresh`).
 
 When invoked with **no subcommand** (or only MCP server flags such as `--account`, `--http`, `--auth`, `--host`, `--public-url`, `--cert`/`--key`, `--config`, `-w/--webhook`, `--webhook-secret`, `--no-self-heal`, `--no-delivered-receipts`, `--log-level`), `zalo-mcp` starts the MCP server (`zalo-agent mcp start`; `--auth` still works but shows the token in `ps`: prefer `ZALO_MCP_AUTH_TOKEN`). The startup log line masks the values of `--auth`, `--client-secret`, `--webhook-secret` and `--webhook`. See [Account Pinning (`--account <ID>`)](docs/account-pinning.md) for details.
 
-**Claude Code (`~/.claude/settings.json`):**
+**Claude Code (`.mcp.json` or `claude mcp add`):**
 
-*Using the global `zalo-mcp` command (single account):*
+Claude Code reads a project's MCP servers from `.mcp.json` at the project root, and your own servers (every project) from `claude mcp add --scope user …`; they do not go in `~/.claude/settings.json`. The quickest way: `zalo-mcp init --client claude` (writes the current folder's `.mcp.json`; `--account <ID>` for one account; `--scope user` prints the `claude mcp add` command to run).
+
+```bash
+claude mcp add --scope user zalo -- zalo-mcp --account <ID>
+```
+
+*`.mcp.json` with the global `zalo-mcp` command (single account):*
 ```json
 {
   "mcpServers": {
@@ -392,6 +442,38 @@ Each account has its own isolated SQLite cache (`zalo.db`), media folder, and `d
 ```
 
 **Cursor:** Add new MCP server (`stdio`) -> `zalo-mcp` *(or `zalo-mcp --account <ID>`, or `node /absolute/path/to/zalo-mcp/mcp-server.js`)*.
+
+**Codex (`~/.codex/config.toml`):** `zalo-mcp init --client codex --scope user [--account <ID>]` adds a `[mcp_servers.zalo]` table and keeps the rest of the file; or write it yourself:
+
+```toml
+[mcp_servers.zalo]
+command = "zalo-mcp"
+args = ["--account", "<ID>"]
+tool_timeout_sec = 330      # zalo_wait_for_message waits up to 300 s; Codex's default is 60
+startup_timeout_sec = 30
+default_tools_approval_mode = "writes"
+```
+
+Over HTTP: `url = "https://…/mcp"` and `bearer_token_env_var = "ZALO_MCP_TOKEN"` instead of `command`/`args`. Full samples (read-only tools run without asking): [codex-stdio.toml](https://github.com/ardennguyen/zalo-agent-cli/blob/main/docs/config-samples/clients/codex-stdio.toml), [codex-http.toml](https://github.com/ardennguyen/zalo-agent-cli/blob/main/docs/config-samples/clients/codex-http.toml).
+
+**Antigravity (`~/.gemini/config/mcp_config.json`):** `zalo-mcp init --client antigravity --scope user [--account <ID>]` (without `--scope user`: `<project>/.agents/mcp_config.json`):
+
+```json
+{ "mcpServers": { "zalo": { "command": "zalo-mcp", "args": ["--account", "<ID>"], "timeoutSeconds": 330 } } }
+```
+
+Over HTTP: `"serverUrl"` and `"headers": {"Authorization": "Bearer <token>"}` (Antigravity does not expand environment variables in this file; `init --url` writes the token from `$ZALO_MCP_TOKEN` and sets the file to mode 600). To run the read-only tools without asking, add `"mcp(zalo/zalo_get_messages)"`, … to `permissions.allow` in `~/.gemini/antigravity-cli/settings.json` ([sample](https://github.com/ardennguyen/zalo-agent-cli/blob/main/docs/config-samples/clients/antigravity-permissions.json)).
+
+**Agent Skills:** the engine ships eight small Agent Skills for MCP clients (`skills/`: messaging, history and search, sync and media, groups and friends, guarded actions, several agents on one account, the official APIs, account settings), and `zalo-cli` for an agent that runs the CLI in a shell (and ClawHub). An MCP client does not need `zalo-cli`: the CLI commands are already its `zalo_*` tools, so the server does not offer it over MCP and `init` installs it only when asked (`--cli`, or by name in `--only`). Install them where your client reads them:
+
+```bash
+zalo-mcp init --skills claude                  # the project's .claude/skills (Claude Code)
+zalo-mcp init --skills agents --scope user     # ~/.agents/skills (Codex, Antigravity)
+zalo-mcp init --skills both --only zalo-messaging,zalo-guarded-actions
+zalo-mcp init --skills agents --cli            # add zalo-cli, for an agent that runs zalo-agent in a shell
+```
+
+It needs an engine release that ships `skills/`; `init` says so when the installed one does not. Details: [docs/skills.md](https://github.com/ardennguyen/zalo-agent-cli/blob/main/docs/skills.md).
 
 ### 🛠️ Management Commands
 
