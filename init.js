@@ -2,7 +2,7 @@
 // `zalo-mcp init`: put the engine's Agent Skills and an MCP client's config where each AI client reads them.
 // It only writes files the user asked for, never starts the server, and never prints a token.
 //
-//   zalo-mcp init --skills claude|agents|both [--scope project|user] [--dir <path>] [--only a,b]
+//   zalo-mcp init --skills claude|agents|both [--scope project|user] [--dir <path>] [--only a,b] [--cli]
 //   zalo-mcp init --client claude|codex|antigravity [--scope project|user] [--dir <path>] [--name zalo]
 //                 [--account <id>] [--url <https://host/mcp> [--token-env ZALO_MCP_TOKEN]] [--force]
 const fs = require('fs');
@@ -10,7 +10,7 @@ const os = require('os');
 const path = require('path');
 
 const USAGE = `Usage:
-  zalo-mcp init --skills claude|agents|both [--scope project|user] [--dir <path>] [--only <skill,...>]
+  zalo-mcp init --skills claude|agents|both [--scope project|user] [--dir <path>] [--only <skill,...>] [--cli]
   zalo-mcp init --client claude|codex|antigravity [--scope project|user] [--dir <path>] [--name zalo]
                 [--account <id>] [--url <https://host/mcp> [--token-env ZALO_MCP_TOKEN]] [--force]
 
@@ -19,7 +19,8 @@ const USAGE = `Usage:
   --client   add this server to the client's MCP config (repeat it, or give a comma list, for several)
   --scope    project (default: the folder --dir names, else the current one) or user (your home folder)
   --dir      the project folder to write into
-  --only     only these skills (by folder name)
+  --only     only these skills (by folder name; naming zalo-cli installs it)
+  --cli      also install zalo-cli, the skill for an agent in a shell; an MCP client does not need it
   --name     the server's name in the client (default zalo; letters, digits and - only)
   --account  the account the server serves (stdio): passed to zalo-mcp as --account
   --url      serve over HTTP instead: the server's MCP address; the bearer token comes from --token-env
@@ -42,7 +43,7 @@ class InitError extends Error {
 }
 
 function parseArgs(argv) {
-  const opts = { skills: null, clients: [], scope: 'project', dir: null, only: null, name: 'zalo', account: null,
+  const opts = { skills: null, clients: [], scope: 'project', dir: null, only: null, cli: false, name: 'zalo', account: null,
     url: null, tokenEnv: 'ZALO_MCP_TOKEN', force: false, help: false };
   const value = (i, flag) => {
     const v = argv[i + 1];
@@ -69,11 +70,13 @@ function parseArgs(argv) {
       case '--url': opts.url = take(); break;
       case '--token-env': opts.tokenEnv = take(); break;
       case '--force': opts.force = true; break;
+      case '--cli': opts.cli = true; break;
       case '-h': case '--help': opts.help = true; break;
       default: throw new InitError(`Unknown option for init: ${argv[i]}\n\n${USAGE}`, 2);
     }
   }
   if (opts.help) return opts;
+  if (opts.cli && !opts.skills) throw new InitError(`--cli goes with --skills.\n\n${USAGE}`, 2);
   if (!opts.skills && !opts.clients.length) throw new InitError(`Say what to set up: --skills and/or --client.\n\n${USAGE}`, 2);
   if (opts.skills && !['claude', 'agents', 'both'].includes(opts.skills)) {
     throw new InitError(`--skills takes claude, agents or both, not ${opts.skills}.`, 2);
@@ -117,6 +120,22 @@ function skillName(file) {
   }
 }
 
+/**
+ * Whether a skill is for shell use rather than for an MCP client: its frontmatter metadata (one line of JSON) says
+ * "mcp": "false", as the engine's zalo-cli does (the engine does not serve such a skill over MCP either). zalo-cli
+ * counts as one by name too, for engines released before the marker.
+ */
+function cliSkill(name, file) {
+  if (name === 'zalo-cli') return true;
+  try {
+    const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(fs.readFileSync(file, 'utf8'));
+    const line = fm && /^metadata:[ \t]*(\{.*\})[ \t]*$/m.exec(fm[1]);
+    return Boolean(line) && JSON.parse(line[1]).mcp === 'false';
+  } catch {
+    return false;
+  }
+}
+
 function installSkills(opts, engineDir, out) {
   const src = path.join(engineDir, 'skills');
   let version = '?';
@@ -130,7 +149,10 @@ function installSkills(opts, engineDir, out) {
     .sort();
   const unknown = (opts.only || []).filter((n) => !all.includes(n));
   if (unknown.length) throw new InitError(`No such skill: ${unknown.join(', ')}. The engine has: ${all.join(', ')}.`, 2);
-  const chosen = opts.only ? all.filter((n) => opts.only.includes(n)) : all;
+  // By default the skills for MCP clients; a skill for shell use (zalo-cli) only with --cli or by name in --only.
+  const chosen = opts.only
+    ? all.filter((n) => opts.only.includes(n))
+    : all.filter((n) => opts.cli || !cliSkill(n, path.join(src, n, 'SKILL.md')));
   const roots = { claude: ['.claude'], agents: ['.agents'], both: ['.claude', '.agents'] }[opts.skills];
   for (const root of roots) {
     const dest = path.join(baseDir(opts), root, 'skills');
