@@ -10,6 +10,15 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [3.0.0] — 2026-12-22
+
+Installs engine 4.0.0 (pinned exactly in `package.json`), a major release of the engine, so the wrapper's major moves
+with it. The MCP server runs on the 2.x MCP library and speaks protocol 2026-07-28 beside 2025-11-25 and older; a
+guarded action's question is asked inside the call, `zalo_sync` runs as a task, and the Agent Skills are served over
+MCP. Breaking for agents and routing setups: `callId` is no longer a tool input (send `forMsgId`); in a group a typed
+call needs a mention of the account first; an agent is called by its routes' trigger words only; `routing.mentionCalls`
+defaults to `{self: false, all: true}`. The engine's CHANGELOG has the full list under "Upgrading from 3.x".
+
 #### Added
 
 - **`zalo-mcp init`** sets up AI clients (a wrapper command; the engine has no `init` of its own). `--skills claude|agents|both` copies the engine's Agent Skills (`skills/<name>/`) into `.claude/skills` (Claude Code) and/or `.agents/skills` (Codex, Antigravity), of the project (`--dir`, default the current folder) or the user (`--scope user`); `--only` picks some; a folder of the same name that is not that skill is left alone unless `--force`. `--client claude|codex|antigravity` adds this server to the client's config and keeps everything else in the file: Claude Code's project `.mcp.json` (with `--scope user` it prints the `claude mcp add` command), Codex's `config.toml` (`[mcp_servers.<name>]` with `tool_timeout_sec = 330`, `startup_timeout_sec`, `default_tools_approval_mode = "writes"` and the read-only tools approved), Antigravity's `mcp_config.json` (`timeoutSeconds: 330`; prints the `permissions.allow` rules). `--account <id>` for a local server, `--url` (+ `--token-env`, default `ZALO_MCP_TOKEN`) for an HTTP one: the token stays a variable where the client expands one, and is written only into Antigravity's file (mode 600), never printed. An existing server of the same name is kept unless `--force`. Skills need an engine release that ships `skills/`; `init` says so when the installed one does not.
@@ -18,6 +27,7 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 - **`init --skills` installs the skills for MCP clients only**; `zalo-cli`, the skill for an agent that runs the CLI in a shell, comes with `--cli` (or by name in `--only`). A skill is for shell use when its frontmatter metadata says `"mcp": "false"` (the engine leaves such a skill out of its MCP skills list too); `zalo-cli` counts as one by name for engines released before that marker.
 - **README: Claude Code reads MCP servers from `.mcp.json` or `claude mcp add`**, not `~/.claude/settings.json` as the README said; new Codex and Antigravity sections and the Agent Skills.
+- The README's engine note names the engine this release installs (4.0.0) and what 4.0 changes for agents.
 
 ## [2.11.0] — 2026-12-22
 
@@ -247,7 +257,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v2.11.0...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.0.0...v2.0-dev
+[3.0.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.0.0
 [2.11.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.11.0
 [2.10.3]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.10.3
 [2.10.2]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.10.2
