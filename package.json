@@ -11,6 +11,7 @@
   "type": "commonjs",
   "files": [
     "mcp-server.js",
+    "init.js",
     "zalo-mcp.ps1",
     "zalo-mcp.sh",
     ".env.example",
