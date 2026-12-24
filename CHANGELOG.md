@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [3.1.0] — 2026-12-25
+
+Installs engine 4.1.0 (pinned exactly in `package.json`). An upgrade needs no change: everything new is off or additive.
+History says who reacted, which sticker and how a text is formatted; the conversation list comes with last messages,
+unread counts and pins; `clientEvents` gives a chat client the account's own messages, reactions and reads live; one
+exact sticker can be sent. A message missed in a dropped connection is no longer skipped when a new one arrives first,
+and a file fetched from zCloud is no longer damaged at its end. See the engine's CHANGELOG.
+
 ## [3.0.0] — 2026-12-22
 
 Installs engine 4.0.0 (pinned exactly in `package.json`), a major release of the engine, so the wrapper's major moves
@@ -257,7 +265,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.0.0...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.1.0...v2.0-dev
+[3.1.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.1.0
 [3.0.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.0.0
 [2.11.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.11.0
 [2.10.3]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.10.3
