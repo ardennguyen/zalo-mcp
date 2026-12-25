@@ -10,6 +10,13 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [3.2.0] — 2026-12-25
+
+Installs engine 4.2.0 (pinned exactly in `package.json`). An upgrade needs no change: everything new is off or additive.
+The owner can say what each agent may do on its own (`routing.agents[i].powers`): only answer, or work on the account,
+and who confirms its risky actions. Messages an engine before 4.1.0 missed are asked for again, a catch-up that did not
+finish is tried again on the same connection, and `zalo_cloud` accepts `msgIds`. See the engine's CHANGELOG.
+
 ## [3.1.0] — 2026-12-25
 
 Installs engine 4.1.0 (pinned exactly in `package.json`). An upgrade needs no change: everything new is off or additive.
@@ -265,7 +272,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.1.0...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.2.0...v2.0-dev
+[3.2.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.2.0
 [3.1.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.1.0
 [3.0.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.0.0
 [2.11.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v2.11.0
