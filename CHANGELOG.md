@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [3.4.0] — 2026-12-26
+
+Installs engine 4.4.0 (pinned exactly in `package.json`). An upgrade needs no change. A sync says where it is, in percent,
+and names what stopped it (the phone refused, was busy, was low on storage or signed out); `account status` lists what Zalo
+allows the account, and the limits checked before a send now follow it, so a longer quick message shortcut, product name or
+list of phone numbers than Zalo takes is refused first. The queue of attachments still to download is read much faster on
+large caches. The fleet controller signs accounts out and removes them again. See the engine's CHANGELOG.
+
 ## [3.3.1] — 2026-12-26
 
 Installs engine 4.3.1 (pinned exactly in `package.json`). An upgrade needs no change. A picture that was just sent can be
@@ -288,7 +296,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.3.1...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.4.0...v2.0-dev
+[3.4.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.4.0
 [3.3.1]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.3.1
 [3.3.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.3.0
 [3.2.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.2.0
