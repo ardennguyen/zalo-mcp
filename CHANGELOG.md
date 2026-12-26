@@ -10,6 +10,12 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [3.3.1] — 2026-12-26
+
+Installs engine 4.3.1 (pinned exactly in `package.json`). An upgrade needs no change. A picture that was just sent can be
+opened again when Zalo's file server did not have it yet the first time, and messages restored from the phone show their
+bold text and colors. See the engine's CHANGELOG.
+
 ## [3.3.0] — 2026-12-26
 
 Installs engine 4.3.0 (pinned exactly in `package.json`). **Check auto-reply rules you made for friends or strangers with
@@ -282,7 +288,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.3.0...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.3.1...v2.0-dev
+[3.3.1]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.3.1
 [3.3.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.3.0
 [3.2.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.2.0
 [3.1.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.1.0
