@@ -10,6 +10,16 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [3.3.0] — 2026-12-26
+
+Installs engine 4.3.0 (pinned exactly in `package.json`). **Check auto-reply rules you made for friends or strangers with
+an earlier version:** the two audiences were named wrongly, so a rule for friends may be answering strangers. Forwards go
+out as Zalo sends them, without uploading the file again; a message sent to a conversation with auto-delete on disappears
+like the ones sent from the phone; changing one field of an auto-reply rule, quick message, product or profile no longer
+resets the others. A chat client gets what it needs to draw messages, contacts, groups, pins and polls (`details: true`)
+and live events (`clientEvents`, off by default). A script reading `listen` must use `threadId` of a friend request as the
+other person. See the engine's CHANGELOG.
+
 ## [3.2.0] — 2026-12-25
 
 Installs engine 4.2.0 (pinned exactly in `package.json`). An upgrade needs no change: everything new is off or additive.
@@ -272,7 +282,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.2.0...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.3.0...v2.0-dev
+[3.3.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.3.0
 [3.2.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.2.0
 [3.1.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.1.0
 [3.0.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.0.0
