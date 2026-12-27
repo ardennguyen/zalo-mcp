@@ -10,6 +10,12 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [3.6.0] — 2026-12-27
+
+Installs engine 4.6.0 (pinned exactly in `package.json`). An upgrade needs no change. A poll's or a note's line in a chat
+now names its item (`poll`, `note`), so a client can open it; a line about a note or a pinned message is no longer given as
+a `reminder`; long reminder ids keep every digit. See the engine's CHANGELOG.
+
 ## [3.5.0] — 2026-12-27
 
 Installs engine 4.5.0 (pinned exactly in `package.json`). An upgrade needs no change, except for a script that reads the
@@ -304,7 +310,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.5.0...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.6.0...v2.0-dev
+[3.6.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.6.0
 [3.5.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.5.0
 [3.4.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.4.0
 [3.3.1]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.3.1
