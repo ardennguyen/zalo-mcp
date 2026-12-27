@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [3.7.0] — 2026-12-28
+
+Installs engine 4.7.0 (pinned exactly in `package.json`). An upgrade needs no change. The conversation list, a page of
+messages and the search by name no longer wait for Zalo: names come from the store, and a reply that still misses one
+says `namesPending: true`. The first start of an account builds two indexes over its messages, once (some seconds per
+million messages). If Zalo ever refuses a sign-in because of a check this client cannot pass, the server says so
+(`client_check_required`) instead of trying again. See the engine's CHANGELOG.
+
 ## [3.6.0] — 2026-12-27
 
 Installs engine 4.6.0 (pinned exactly in `package.json`). An upgrade needs no change. A poll's or a note's line in a chat
@@ -310,7 +318,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.6.0...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.7.0...v2.0-dev
+[3.7.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.7.0
 [3.6.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.6.0
 [3.5.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.5.0
 [3.4.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.4.0
