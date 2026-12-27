@@ -10,6 +10,14 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [3.5.0] — 2026-12-27
+
+Installs engine 4.5.0 (pinned exactly in `package.json`). An upgrade needs no change, except for a script that reads the
+reason word of a refusal: `strangers_refused` is now only code 122, and the other codes it stood for have their own words.
+Several messages can be recalled at once; a chat that blocks sharing is not forwarded from and is left out of an export;
+the account's sticker packs can be listed; a contact card can carry the phone number; a sync that waits for the phone can
+ask it again. See the engine's CHANGELOG.
+
 ## [3.4.0] — 2026-12-26
 
 Installs engine 4.4.0 (pinned exactly in `package.json`). An upgrade needs no change. A sync says where it is, in percent,
@@ -296,7 +304,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.4.0...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.5.0...v2.0-dev
+[3.5.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.5.0
 [3.4.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.4.0
 [3.3.1]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.3.1
 [3.3.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.3.0
