@@ -333,7 +333,7 @@ test('init --skills both copies every skill, references included, to .claude/ski
 }));
 
 // zalo-cli is for an agent in a shell: the engine never serves it over MCP, and init installs it only when asked.
-const CLI_SKILL = '---\nname: zalo-cli\ndescription: The CLI. Use it in a shell.\nmetadata: {"mcp": "false", "openclaw": {}}\n---\n\n# zalo-cli\n';
+const CLI_SKILL = '---\nname: zalo-cli\ndescription: The CLI. Use it in a shell.\nmetadata: {"mcp": "false"}\n---\n\n# zalo-cli\n';
 const SKILLS_WITH_CLI = {
   ...SKILLS,
   'zalo-cli': { 'SKILL.md': CLI_SKILL, 'references/msg.md': '# msg\n' },
