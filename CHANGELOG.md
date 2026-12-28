@@ -329,7 +329,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.7.0...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.8.0...v2.0-dev
+[3.8.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.8.0
 [3.7.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.7.0
 [3.6.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.6.0
 [3.5.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.5.0
