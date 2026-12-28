@@ -10,6 +10,19 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [3.9.0] — 2026-12-28
+
+Installs engine 4.9.0 (pinned exactly in `package.json`). An upgrade needs no change unless an account has a storage limit
+(`quota.*`): after the grace period the limit now deletes stored photos and files only, never messages, and nothing of the
+last 14 days. `quota.purgeMessages: true` and `quota.keepMediaDays: 0` bring the old rules back.
+
+New for an assistant: a conversation's photos, files or links page by page (`zalo_get_history` with `gallery`), GIFs, a
+sticker search that finds what Zalo's search finds, reactions given several times at once, and an album forwarded as one.
+My Documents, Official Accounts and Zalo Bots are no longer called strangers. The first start of an account builds an index
+of its photos, files and links in the background. See the engine's CHANGELOG.
+
+ClawHub is no longer named in the README: the engine is not published there any more.
+
 ## [3.8.0] — 2026-12-28
 
 Installs engine 4.8.0 (pinned exactly in `package.json`). Personal accounts need no change. A message written as Markdown
@@ -329,7 +342,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.8.0...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.9.0...v2.0-dev
+[3.9.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.9.0
 [3.8.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.8.0
 [3.7.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.7.0
 [3.6.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.6.0
