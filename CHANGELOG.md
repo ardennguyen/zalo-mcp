@@ -10,6 +10,17 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [3.8.0] — 2026-12-28
+
+Installs engine 4.8.0 (pinned exactly in `package.json`). Personal accounts need no change. A message written as Markdown
+takes Zalo's colors, sizes, underline and numbered lists (`{red}text{/red}`), and an assistant can read them in
+`markdown`. Older messages of a group are asked from Zalo page by page. `zalo_official` says when a send can cost money.
+
+If you use an Official Account, read this first: its login file is now encrypted, so stop every program that uses the
+folder before you update. An older version cannot read the file, a Linux server without a desktop keyring needs a key
+provider, and a host that serves several users must assign the logins with `ZALO_OFFICIAL_LOGINS_<ownId>`. See the
+engine's CHANGELOG.
+
 ## [3.7.0] — 2026-12-28
 
 Installs engine 4.7.0 (pinned exactly in `package.json`). An upgrade needs no change. The conversation list, a page of
