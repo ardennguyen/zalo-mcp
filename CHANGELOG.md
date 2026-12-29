@@ -10,6 +10,16 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [3.10.1] — 2026-12-30
+
+Installs engine 4.10.1 (pinned exactly in `package.json`). An upgrade needs no change, and is advised where the account
+folders lie on a network filesystem.
+
+A server no longer ends with `SQLITE_BUSY` while a backup or an export reads its message database: messages wait in memory
+and are stored when it is free. A start waits for a held database before it logs in, and a full disk loses no message in
+silence. New for an assistant: `SEND_NOT_STARTED` on a `zalo_send_message` with a `clientId` means that nothing was sent and
+the same id may be tried again. See the engine's CHANGELOG.
+
 ## [3.10.0] — 2026-12-29
 
 Installs engine 4.10.0 (pinned exactly in `package.json`). An upgrade needs no change. The first start afterwards takes a
@@ -353,7 +363,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.10.0...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.10.1...v2.0-dev
+[3.10.1]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.10.1
 [3.10.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.10.0
 [3.9.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.9.0
 [3.8.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.8.0
