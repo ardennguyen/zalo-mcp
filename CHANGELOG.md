@@ -10,6 +10,17 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [3.10.0] — 2026-12-29
+
+Installs engine 4.10.0 (pinned exactly in `package.json`). An upgrade needs no change. The first start afterwards takes a
+little longer, once: two indexes are built over the stored messages, some seconds for a very large account.
+
+New for an assistant: a message that goes out at most once (`clientId`), a reply to a part of a message (`quotePart`), a
+caption for each photo, a whole folder as one, starred messages, a pin moved to the top, and the messages that mention the
+account or were reacted to, over every conversation. Files are now uploaded before anything of their message goes out, so a
+broken upload has sent nothing. Hiding a chat asks for the PIN first. No message is passed over any more after a jump to an
+old one. See the engine's CHANGELOG.
+
 ## [3.9.0] — 2026-12-28
 
 Installs engine 4.9.0 (pinned exactly in `package.json`). An upgrade needs no change unless an account has a storage limit
@@ -342,7 +353,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.9.0...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.10.0...v2.0-dev
+[3.10.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.10.0
 [3.9.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.9.0
 [3.8.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.8.0
 [3.7.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.7.0
