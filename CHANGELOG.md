@@ -10,6 +10,13 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [3.10.2] — 2026-12-30
+
+Installs engine 4.10.2 (pinned exactly in `package.json`). **Security:** an HTTP server started with no token, API key or
+OAuth now serves its own machine only, its containers and virtual machines included; web pages of other sites and other
+machines get `403`. **If you connect from another machine, or through a proxy or tunnel, without a token, set one**
+(`ZALO_MCP_AUTH_TOKEN`). With a token nothing changes. See the engine's CHANGELOG.
+
 ## [3.10.1] — 2026-12-30
 
 Installs engine 4.10.1 (pinned exactly in `package.json`). An upgrade needs no change, and is advised where the account
@@ -363,7 +370,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.10.1...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.10.2...v2.0-dev
+[3.10.2]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.10.2
 [3.10.1]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.10.1
 [3.10.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.10.0
 [3.9.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.9.0
