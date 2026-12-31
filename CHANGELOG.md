@@ -10,6 +10,16 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 
 ## [Unreleased]
 
+## [3.10.3] — 2026-12-31
+
+Installs engine 4.10.3 (pinned exactly in `package.json`). An upgrade needs no change, and is advised if agents limited to
+some conversations, a conversation hold or the hidden-chats setting matter to you.
+
+**Security:** ids are read the same way everywhere (`BAD_ID`), a message, reminder, poll or note is always checked in the
+conversation it is in (`WRONG_CONVERSATION`), and more reads follow the hidden-chats setting. Also: a large account's daemon
+no longer stands still while its conversations are listed, and tags and quotes of messages from the phone name their person
+again. See the engine's CHANGELOG.
+
 ## [3.10.2] — 2026-12-30
 
 Installs engine 4.10.2 (pinned exactly in `package.json`). **Security:** an HTTP server started with no token, API key or
@@ -370,7 +380,8 @@ Installs engine 3.5.1 (pinned exactly in `package.json`).
 - Update with `npm install -g @ardennguyen/zalo-mcp@latest`, or `.\zalo-mcp.ps1 update` /
   `./zalo-mcp.sh update` in a one-folder install.
 
-[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.10.2...v2.0-dev
+[Unreleased]: https://github.com/ardennguyen/zalo-mcp/compare/v3.10.3...v2.0-dev
+[3.10.3]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.10.3
 [3.10.2]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.10.2
 [3.10.1]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.10.1
 [3.10.0]: https://github.com/ardennguyen/zalo-mcp/releases/tag/v3.10.0
