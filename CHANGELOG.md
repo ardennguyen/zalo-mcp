@@ -15,8 +15,8 @@ what changed in the wrapper and which engine it installs. Releases before 2.1.0 
 Installs engine 4.10.3 (pinned exactly in `package.json`). An upgrade needs no change, and is advised if agents limited to
 some conversations, a conversation hold or the hidden-chats setting matter to you.
 
-**Security:** ids are read the same way everywhere (`BAD_ID`), a message, reminder, poll or note is always checked in the
-conversation it is in (`WRONG_CONVERSATION`), and more reads follow the hidden-chats setting. Also: a large account's daemon
+**Security:** ids are read the same way everywhere (`BAD_ID`), a message, reminder, poll or note is checked in the
+conversation it is in, where the engine knows it (`WRONG_CONVERSATION`; forwarding names another one on purpose), and more reads follow the hidden-chats setting. Also: a large account's daemon
 no longer stands still while its conversations are listed, and tags and quotes of messages from the phone name their person
 again. See the engine's CHANGELOG.
 
